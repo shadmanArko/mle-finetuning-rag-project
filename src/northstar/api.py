@@ -21,7 +21,7 @@ from .pipeline import RAGPipeline
 from .retrieval import build_retriever
 from .runner import build_components, effective_threshold
 from .schemas import SystemName
-from .security import fingerprint, verify_api_key
+from .security import fingerprint, match_api_key
 
 log = logging.getLogger("northstar.api")
 
@@ -109,9 +109,9 @@ def create_app(settings: Settings | None = None, *, pipeline: RAGPipeline | None
         return response
 
     def auth(x_api_key: Annotated[str | None, Header()] = None) -> str:
-        if not verify_api_key(x_api_key, s.api_key_set):
+        key = match_api_key(x_api_key, s.api_key_set)
+        if key is None:
             raise HTTPException(status_code=401, detail="unauthorized")
-        key = fingerprint(x_api_key or "")
         if not limiter.allow(key):
             raise HTTPException(status_code=429, detail="rate limit exceeded")
         return key

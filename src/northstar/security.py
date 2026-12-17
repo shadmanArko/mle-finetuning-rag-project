@@ -161,31 +161,34 @@ def fence_untrusted(label: str, text: str) -> str:
     return f"<{label}>\n{safe}\n</{label}>"
 
 
-# Per-process random key: credentials are only ever compared as keyed MACs (never stored or
-# used for password hashing), which also equalises length for the constant-time comparison.
-_PROCESS_KEY = secrets.token_bytes(32)
+_PROCESS_KEY = secrets.token_bytes(32)  # log fingerprints are not correlatable across restarts
 
 
-def _mac(value: str) -> bytes:
-    return hmac.digest(_PROCESS_KEY, value.encode(), "sha256")
+def match_api_key(candidate: str | None, valid: frozenset[str]) -> str | None:
+    """Constant-time match; returns a non-secret principal label ("key-N") or None.
+
+    Credentials are compared directly with ``hmac.compare_digest`` (no hashing, never stored).
+    Only the key length can leak through timing, which is acceptable for random API keys.
+    """
+
+    given = (candidate or "").encode()
+    matched: str | None = None
+    for i, key in enumerate(sorted(valid)):  # no early exit
+        if hmac.compare_digest(given, key.encode()):
+            matched = f"key-{i}"
+    return matched
 
 
 def verify_api_key(candidate: str | None, valid: frozenset[str]) -> bool:
-    """Constant-time key check; an empty key set means auth is not configured."""
+    """True when ``candidate`` is a configured key; an empty key set denies everything."""
 
-    if not valid:
-        return False
-    given = _mac(candidate or "")
-    ok = False
-    for key in valid:  # no early exit: compare against all keys
-        ok |= hmac.compare_digest(given, _mac(key))
-    return ok
+    return match_api_key(candidate, valid) is not None
 
 
 def fingerprint(text: str) -> str:
     """Short, non-reversible, per-process id so logs correlate without storing content."""
 
-    return _mac(text).hex()[:12]
+    return hmac.digest(_PROCESS_KEY, text.encode(), "sha256").hex()[:12]
 
 
 def sha256_bytes(data: bytes) -> str:
