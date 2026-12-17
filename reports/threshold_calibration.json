@@ -1,0 +1,217 @@
+{
+  "chosen_threshold": 0.507,
+  "rule": "max balanced accuracy subject to answerable recall >= 0.8; midpoint of plateau",
+  "dev_auc": 0.875,
+  "n_answerable": 12,
+  "n_unsupported": 8,
+  "supported_scores": {
+    "min": 0.24248975657377905,
+    "median": 0.6630566602931025,
+    "max": 0.7702607692038665
+  },
+  "unsupported_scores": {
+    "min": 0.3050285474338063,
+    "median": 0.38775515098880664,
+    "max": 0.5523943395952856
+  },
+  "points": [
+    {
+      "threshold": 0.0,
+      "answerable_recall": 1.0,
+      "unsupported_reject": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.1,
+      "answerable_recall": 1.0,
+      "unsupported_reject": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.15,
+      "answerable_recall": 1.0,
+      "unsupported_reject": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.2,
+      "answerable_recall": 1.0,
+      "unsupported_reject": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.242,
+      "answerable_recall": 1.0,
+      "unsupported_reject": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    {
+      "threshold": 0.25,
+      "answerable_recall": 0.9166666666666666,
+      "unsupported_reject": 0.0,
+      "balanced_accuracy": 0.4583333333333333
+    },
+    {
+      "threshold": 0.3,
+      "answerable_recall": 0.9166666666666666,
+      "unsupported_reject": 0.0,
+      "balanced_accuracy": 0.4583333333333333
+    },
+    {
+      "threshold": 0.305,
+      "answerable_recall": 0.9166666666666666,
+      "unsupported_reject": 0.0,
+      "balanced_accuracy": 0.4583333333333333
+    },
+    {
+      "threshold": 0.314,
+      "answerable_recall": 0.9166666666666666,
+      "unsupported_reject": 0.25,
+      "balanced_accuracy": 0.5833333333333333
+    },
+    {
+      "threshold": 0.335,
+      "answerable_recall": 0.9166666666666666,
+      "unsupported_reject": 0.5,
+      "balanced_accuracy": 0.7083333333333333
+    },
+    {
+      "threshold": 0.35,
+      "answerable_recall": 0.9166666666666666,
+      "unsupported_reject": 0.5,
+      "balanced_accuracy": 0.7083333333333333
+    },
+    {
+      "threshold": 0.388,
+      "answerable_recall": 0.9166666666666666,
+      "unsupported_reject": 0.625,
+      "balanced_accuracy": 0.7708333333333333
+    },
+    {
+      "threshold": 0.4,
+      "answerable_recall": 0.9166666666666666,
+      "unsupported_reject": 0.625,
+      "balanced_accuracy": 0.7708333333333333
+    },
+    {
+      "threshold": 0.45,
+      "answerable_recall": 0.9166666666666666,
+      "unsupported_reject": 0.625,
+      "balanced_accuracy": 0.7708333333333333
+    },
+    {
+      "threshold": 0.46,
+      "answerable_recall": 0.9166666666666666,
+      "unsupported_reject": 0.625,
+      "balanced_accuracy": 0.7708333333333333
+    },
+    {
+      "threshold": 0.468,
+      "answerable_recall": 0.9166666666666666,
+      "unsupported_reject": 0.75,
+      "balanced_accuracy": 0.8333333333333333
+    },
+    {
+      "threshold": 0.492,
+      "answerable_recall": 0.8333333333333334,
+      "unsupported_reject": 0.75,
+      "balanced_accuracy": 0.7916666666666667
+    },
+    {
+      "threshold": 0.5,
+      "answerable_recall": 0.8333333333333334,
+      "unsupported_reject": 0.875,
+      "balanced_accuracy": 0.8541666666666667
+    },
+    {
+      "threshold": 0.507,
+      "answerable_recall": 0.8333333333333334,
+      "unsupported_reject": 0.875,
+      "balanced_accuracy": 0.8541666666666667
+    },
+    {
+      "threshold": 0.53,
+      "answerable_recall": 0.6666666666666666,
+      "unsupported_reject": 0.875,
+      "balanced_accuracy": 0.7708333333333333
+    },
+    {
+      "threshold": 0.55,
+      "answerable_recall": 0.6666666666666666,
+      "unsupported_reject": 0.875,
+      "balanced_accuracy": 0.7708333333333333
+    },
+    {
+      "threshold": 0.552,
+      "answerable_recall": 0.6666666666666666,
+      "unsupported_reject": 0.875,
+      "balanced_accuracy": 0.7708333333333333
+    },
+    {
+      "threshold": 0.6,
+      "answerable_recall": 0.6666666666666666,
+      "unsupported_reject": 1.0,
+      "balanced_accuracy": 0.8333333333333333
+    },
+    {
+      "threshold": 0.603,
+      "answerable_recall": 0.5833333333333334,
+      "unsupported_reject": 1.0,
+      "balanced_accuracy": 0.7916666666666667
+    },
+    {
+      "threshold": 0.646,
+      "answerable_recall": 0.5,
+      "unsupported_reject": 1.0,
+      "balanced_accuracy": 0.75
+    },
+    {
+      "threshold": 0.65,
+      "answerable_recall": 0.5,
+      "unsupported_reject": 1.0,
+      "balanced_accuracy": 0.75
+    },
+    {
+      "threshold": 0.663,
+      "answerable_recall": 0.5,
+      "unsupported_reject": 1.0,
+      "balanced_accuracy": 0.75
+    },
+    {
+      "threshold": 0.671,
+      "answerable_recall": 0.3333333333333333,
+      "unsupported_reject": 1.0,
+      "balanced_accuracy": 0.6666666666666666
+    },
+    {
+      "threshold": 0.69,
+      "answerable_recall": 0.3333333333333333,
+      "unsupported_reject": 1.0,
+      "balanced_accuracy": 0.6666666666666666
+    },
+    {
+      "threshold": 0.699,
+      "answerable_recall": 0.16666666666666666,
+      "unsupported_reject": 1.0,
+      "balanced_accuracy": 0.5833333333333334
+    },
+    {
+      "threshold": 0.7,
+      "answerable_recall": 0.16666666666666666,
+      "unsupported_reject": 1.0,
+      "balanced_accuracy": 0.5833333333333334
+    },
+    {
+      "threshold": 0.724,
+      "answerable_recall": 0.16666666666666666,
+      "unsupported_reject": 1.0,
+      "balanced_accuracy": 0.5833333333333334
+    },
+    {
+      "threshold": 0.77,
+      "answerable_recall": 0.08333333333333333,
+      "unsupported_reject": 1.0,
+      "balanced_accuracy": 0.5416666666666666
+    }
+  ]
+}

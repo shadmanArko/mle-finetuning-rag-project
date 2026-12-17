@@ -1,9 +1,17 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
 [project]
-name = "mle-finetuning-rag-project"
-version = "0.1.0"
+name = "northstar-rag"
+version = "1.0.0"
+description = "Hybrid RAG + LoRA support assistant with security guardrails and statistically grounded evaluation"
+readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.13.17"
 dependencies = [
     "click>=8.5.0",
+    "pydantic-settings>=2.10.0",
     "numpy>=2.5.4",
     "peft>=0.21.2",
     "pydantic>=2.14.1",
@@ -14,17 +22,71 @@ dependencies = [
     "transformers>=5.20.2",
 ]
 
+[project.optional-dependencies]
+serve = ["fastapi>=0.115", "uvicorn>=0.34"]
+judge = ["anthropic>=0.60"]
+
+[project.scripts]
+northstar = "northstar.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/northstar"]
+
 [dependency-groups]
 dev = [
     "ipykernel>=7.4.0",
     "ipywidgets>=8.1.9",
     "pytest>=9.1.1",
+    "pytest-cov>=6.0",
+    "hypothesis>=6.120",
+    "httpx>=0.28",
+    "ruff>=0.9",
+    "mypy>=1.14",
+    "bandit>=1.8",
+    "pip-audit>=2.9",
+    "cyclonedx-bom>=5.0",
 ]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["slow: runs real models (deselect with -m 'not slow')"]
+filterwarnings = ["error::DeprecationWarning:northstar.*"]
+
+[tool.coverage.run]
+source = ["src/northstar"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+extend-exclude = ["solution"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF", "PL", "C4", "PT", "ANN"]
+ignore = ["PLR2004", "PLR0913", "ANN401", "E501", "PLR0915", "PLR0912", "PLR0911", "PLC0415", "RUF001", "RUF002", "RUF003", "PLW2901", "PLC0206", "RUF005", "C408"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "ANN", "PLR", "PT018"]
+"scripts/**" = ["S101", "ANN", "PLR", "C408", "E501"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["src/northstar"]
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+
+[tool.bandit]
+exclude_dirs = ["tests", "solution", ".venv"]
 
 [tool.uv]
 required-version = ">=0.13.5"
 # Apply certificate fixes without adding unused runtime packages.
-constraint-dependencies = ["certifi>=2026.10.19", "pip>=26.2.2"]
+constraint-dependencies = ["certifi>=2026.10.19", "pip>=26.2.2", "filelock>=4.3.0", "tornado>=6.6.1"]

@@ -1,0 +1,54 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { enable-cache: true }
+      - run: uv sync --frozen --extra serve --extra judge
+      - run: uv run ruff check src tests scripts
+      - run: uv run ruff format --check src tests scripts
+      - run: uv run mypy
+      - name: Unit tests (no model downloads)
+        run: uv run pytest -m "not slow" --cov --cov-report=xml
+      - name: Data contracts and leakage audit
+        run: uv run northstar inspect-data
+      - name: Orchestration smoke (labelled, not evidence)
+        run: uv run northstar --smoke evaluate --output /tmp/smoke.md
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen --extra serve --extra judge
+      - name: Static analysis (bandit)
+        run: uv run bandit -q -r src -c pyproject.toml
+      - name: Dependency vulnerabilities (pip-audit)
+        run: |
+          uv export --frozen --no-hashes --extra serve --extra judge -o /tmp/req.txt
+          uv run pip-audit -r /tmp/req.txt --disable-pip
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: SBOM (CycloneDX)
+        run: uv run cyclonedx-py environment -o sbom.cdx.json --of JSON
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom, path: sbom.cdx.json }
+
+  slow-integration:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: uv run pytest -m slow

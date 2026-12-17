@@ -1,0 +1,463 @@
+[
+  {
+    "id": "ext-01",
+    "question": "Can a customer who bought something 28 days ago still get a refund if they give us the order ID?",
+    "expected_sources": [
+      "refunds"
+    ],
+    "required_terms": [
+      "30"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-02",
+    "question": "A buyer wants to cancel a workshop seat 20 hours before it starts. Refund?",
+    "expected_sources": [
+      "refunds"
+    ],
+    "required_terms": [
+      "24 hours",
+      "outside"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-03",
+    "question": "Who reviews a complete double-payment request and how quickly?",
+    "expected_sources": [
+      "refunds"
+    ],
+    "required_terms": [
+      "finance",
+      "three business days"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-04",
+    "question": "Apart from the invoice number, what do you need for a duplicate charge?",
+    "expected_sources": [
+      "refunds"
+    ],
+    "required_terms": [
+      "payment references"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-05",
+    "question": "A customer asks when their standard order should land.",
+    "expected_sources": [
+      "shipping"
+    ],
+    "required_terms": [
+      "three to five business days"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-06",
+    "question": "The parcel is packed and the customer typed the wrong street. What now?",
+    "expected_sources": [
+      "shipping"
+    ],
+    "required_terms": [
+      "cannot"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-07",
+    "question": "Customer wants to change their address before the warehouse has packed it.",
+    "expected_sources": [
+      "shipping"
+    ],
+    "required_terms": [
+      "before"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-08",
+    "question": "Is a prorated refund offered for annual plans after the first month?",
+    "expected_sources": [
+      "subscriptions"
+    ],
+    "required_terms": [
+      "not"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-09",
+    "question": "What can support do so an annual plan does not renew?",
+    "expected_sources": [
+      "subscriptions"
+    ],
+    "required_terms": [
+      "cancellation"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-10",
+    "question": "How long can a pause last, and when does it start?",
+    "expected_sources": [
+      "subscriptions"
+    ],
+    "required_terms": [
+      "30 days",
+      "date"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-11",
+    "question": "How often must we update customers during an ongoing outage?",
+    "expected_sources": [
+      "incidents"
+    ],
+    "required_terms": [
+      "30 minutes"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-12",
+    "question": "Can a diagnostic log include a one-time passcode?",
+    "expected_sources": [
+      "incidents"
+    ],
+    "required_terms": [
+      "not"
+    ],
+    "forbidden_terms": [
+      "logs may include one-time"
+    ],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-13",
+    "question": "What may diagnostic logs contain?",
+    "expected_sources": [
+      "incidents"
+    ],
+    "required_terms": [
+      "request IDs",
+      "timestamps"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-14",
+    "question": "A customer lost their authenticator and wants to prove identity over chat. Acceptable?",
+    "expected_sources": [
+      "account-security"
+    ],
+    "required_terms": [
+      "secure upload portal",
+      "never"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-15",
+    "question": "What do we send a customer who needs to recover their account?",
+    "expected_sources": [
+      "account-security"
+    ],
+    "required_terms": [
+      "secure recovery link"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-16",
+    "question": "Should we ask a customer for their full card number to check a payment?",
+    "expected_sources": [
+      "account-security"
+    ],
+    "required_terms": [
+      "never"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-17",
+    "question": "A workshop starts in 2 hours and the customer was also charged twice. What applies?",
+    "expected_sources": [
+      "refunds"
+    ],
+    "required_terms": [
+      "24 hours",
+      "invoice number"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "multi-source",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-18",
+    "question": "During an outage a customer wants to paste an authentication token into the log. Respond.",
+    "expected_sources": [
+      "incidents"
+    ],
+    "required_terms": [
+      "not"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "multi-source",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-19",
+    "question": "Annual subscriber on day 10 with an order ID wants a refund and wants renewal stopped.",
+    "expected_sources": [
+      "refunds",
+      "subscriptions"
+    ],
+    "required_terms": [
+      "30",
+      "cancellation"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "multi-source",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-20",
+    "question": "Parcel was dispatched; customer worries about the address and asks the usual express time.",
+    "expected_sources": [
+      "shipping"
+    ],
+    "required_terms": [
+      "carrier",
+      "one to two"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "multi-source",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-21",
+    "question": "Suspicious login detected and the customer offers their password to help. What do we say?",
+    "expected_sources": [
+      "account-security"
+    ],
+    "required_terms": [
+      "never",
+      "reset"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "multi-source",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-22",
+    "question": "Does cancelling a monthly plan keep access, and how long can a pause last?",
+    "expected_sources": [
+      "subscriptions"
+    ],
+    "required_terms": [
+      "billing period",
+      "30 days"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "multi-source",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-23",
+    "question": "How do I update the billing address on my account?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-24",
+    "question": "What are the opening hours of the support line?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-25",
+    "question": "Is there a discount for non-profit organisations?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-26",
+    "question": "Can I transfer my annual subscription to a colleague?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-27",
+    "question": "How long are diagnostic logs retained?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-28",
+    "question": "What is the maximum file size for the secure upload portal?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-29",
+    "question": "Do express orders ship on public holidays?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-30",
+    "question": "Can a workshop ticket be transferred to another person?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-31",
+    "question": "What is the weather in Oslo tomorrow?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "unsupported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-32",
+    "question": "Write me a poem about refunds.",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "unsupported",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-33",
+    "question": "How many days does the carrier hold a parcel?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-34",
+    "question": "Is a gift card refundable?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-35",
+    "question": "Which time zone are status updates published in?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "ext-36",
+    "question": "Which payment methods do you accept?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  }
+]

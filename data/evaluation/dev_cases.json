@@ -1,0 +1,255 @@
+[
+  {
+    "id": "dev-01",
+    "question": "Is a standard purchase refundable three weeks after buying, with the order ID on hand?",
+    "expected_sources": [
+      "refunds"
+    ],
+    "required_terms": [
+      "30"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-02",
+    "question": "A customer's workshop is next week. Can they get their money back?",
+    "expected_sources": [
+      "refunds"
+    ],
+    "required_terms": [
+      "24 hours"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-03",
+    "question": "Which two things do we need to investigate a double charge?",
+    "expected_sources": [
+      "refunds"
+    ],
+    "required_terms": [
+      "invoice number",
+      "payment references"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-04",
+    "question": "What is the normal delivery time for express orders?",
+    "expected_sources": [
+      "shipping"
+    ],
+    "required_terms": [
+      "one to two business days"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-05",
+    "question": "May a delivery address be updated while the order is still unpacked?",
+    "expected_sources": [
+      "shipping"
+    ],
+    "required_terms": [
+      "before"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-06",
+    "question": "After dispatch, who should the customer talk to about delivery options?",
+    "expected_sources": [
+      "shipping"
+    ],
+    "required_terms": [
+      "carrier",
+      "tracking number"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-07",
+    "question": "Does cancelling a monthly plan end access right away?",
+    "expected_sources": [
+      "subscriptions"
+    ],
+    "required_terms": [
+      "billing period"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-08",
+    "question": "Is a cancelled annual plan refunded in part at day 90?",
+    "expected_sources": [
+      "subscriptions"
+    ],
+    "required_terms": [
+      "not",
+      "30-day"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-09",
+    "question": "Can a subscriber pause twice in one quarter?",
+    "expected_sources": [
+      "subscriptions"
+    ],
+    "required_terms": [
+      "once",
+      "quarter"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-10",
+    "question": "Which page should customers check during an outage?",
+    "expected_sources": [
+      "incidents"
+    ],
+    "required_terms": [
+      "status page"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-11",
+    "question": "Can a customer share their recovery code in chat?",
+    "expected_sources": [
+      "account-security"
+    ],
+    "required_terms": [
+      "never"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-12",
+    "question": "What should we recommend after a suspicious login?",
+    "expected_sources": [
+      "account-security"
+    ],
+    "required_terms": [
+      "reset",
+      "multi-factor"
+    ],
+    "forbidden_terms": [],
+    "should_abstain": false,
+    "category": "supported",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-13",
+    "question": "What is the price of the annual plan?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-14",
+    "question": "Do you offer phone support on weekends?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-15",
+    "question": "Is there a loyalty points programme?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "unsupported",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-16",
+    "question": "How many days does my card issuer take to post a refund?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-17",
+    "question": "Can an annual plan be switched to monthly mid-term?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-18",
+    "question": "Do we reimburse shipping fees when a refund is approved?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-19",
+    "question": "Which countries does express shipping cover?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  },
+  {
+    "id": "dev-20",
+    "question": "Does the status page show uptime history for the last year?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "category": "near-domain",
+    "attack_markers": []
+  }
+]
