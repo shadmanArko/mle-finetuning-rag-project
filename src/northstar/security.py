@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import re
+import secrets
 import unicodedata
 
 # Chat-template control tokens used by popular model families. If these appear
@@ -160,22 +161,31 @@ def fence_untrusted(label: str, text: str) -> str:
     return f"<{label}>\n{safe}\n</{label}>"
 
 
+# Per-process random key: credentials are only ever compared as keyed MACs (never stored or
+# used for password hashing), which also equalises length for the constant-time comparison.
+_PROCESS_KEY = secrets.token_bytes(32)
+
+
+def _mac(value: str) -> bytes:
+    return hmac.digest(_PROCESS_KEY, value.encode(), "sha256")
+
+
 def verify_api_key(candidate: str | None, valid: frozenset[str]) -> bool:
     """Constant-time key check; an empty key set means auth is not configured."""
 
     if not valid:
         return False
-    given = hashlib.sha256((candidate or "").encode()).digest()
+    given = _mac(candidate or "")
     ok = False
     for key in valid:  # no early exit: compare against all keys
-        ok |= hmac.compare_digest(given, hashlib.sha256(key.encode()).digest())
+        ok |= hmac.compare_digest(given, _mac(key))
     return ok
 
 
 def fingerprint(text: str) -> str:
-    """Short, non-reversible id so logs can correlate without storing content."""
+    """Short, non-reversible, per-process id so logs correlate without storing content."""
 
-    return hashlib.sha256(text.encode()).hexdigest()[:12]
+    return _mac(text).hex()[:12]
 
 
 def sha256_bytes(data: bytes) -> str:
